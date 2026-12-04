@@ -17,16 +17,34 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage: storage });
 
+
+// Parse FAQs sent as a JSON string in multipart form data
+const parseFaqs = (raw) => {
+  if (!raw) return [];
+  try {
+    const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    if (!Array.isArray(parsed)) return [];
+    return parsed
+      .filter((f) => f && f.question?.trim() && f.answer?.trim())
+      .map((f) => ({ question: f.question.trim(), answer: f.answer.trim() }));
+  } catch (err) {
+    return [];
+  }
+};
+
+
 // Create a new blog item
 const createBlog = async (req, res) => {
   try {
     const { heading, description } = req.body;
-    const images = req.files.map(file => file.filename);
+    // const images = req.files.map(file => file.filename);
+    const images = req.files ? req.files.map(file => file.filename) : [];
 
     const blogItem = new Blog({
       heading,
       description,
       images,
+      faqs: parseFaqs(req.body.faqs),   // <-- added
       slug: slugify(heading, { lower: true, strict: true })
     });
 
@@ -116,17 +134,18 @@ const updateBlogById = async (req, res) => {
      const newSlug = slugify(heading, { lower: true, strict: true });
 
 
-    // Update the blog with new data
-    const updatedBlog = await Blog.findByIdAndUpdate(
-      id,
-      {
-        heading,
-        description,
-        images: updatedImages, // Update the image list
-        slug: newSlug, // Update the slug
-      },
-      { new: true }
-    );
+      const updatedBlog = await Blog.findByIdAndUpdate(
+        id,
+        {
+          heading,
+          description,
+          images: updatedImages,
+          faqs: parseFaqs(req.body.faqs),   // <-- added
+          slug: newSlug,
+          updatedAt: Date.now(),            // <-- added
+        },
+        { new: true }
+      );
 
     res.json(updatedBlog);
   } catch (error) {

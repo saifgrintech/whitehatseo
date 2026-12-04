@@ -206,13 +206,7 @@ const SMOSingle = () => {
                     </div>
                 </div>
 
-                <section className="seo-plan-section inner_padding">
-                    <div className="container">
-                        <h2 className="fw-bold text-center">SMO Packages</h2>
-
-                        <CommonPlan />
-                    </div>
-                </section>
+               
 
                 <div className="features-section">
                     <div className="container">
@@ -277,6 +271,14 @@ const SMOSingle = () => {
                         </div>
                     </div>
                 </div>
+
+                 <section className="seo-plan-section padding_bottom">
+                    <div className="container">
+                        <h2 className="fw-bold text-center">SMO Packages</h2>
+
+                        <CommonPlan />
+                    </div>
+                </section>
 
                 <Testimonials />
 

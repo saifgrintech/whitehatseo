@@ -206,13 +206,7 @@ const ContentMarketingSingle = () => {
           </div>
         </div>
 
-        <section className="seo-plan-section inner_padding">
-          <div className="container">
-            <h2 className="fw-bold text-center">Content Marketing Packages</h2>
-            <CommonPlan />
-          </div>
-        </section>
-
+       
         <div className="features-section">
           <div className="container">
             <div className="box d-flex flex-column align-items-center justify-content-center">
@@ -276,6 +270,14 @@ const ContentMarketingSingle = () => {
             </div>
           </div>
         </div>
+
+         <section className="seo-plan-section padding_bottom">
+          <div className="container">
+            <h2 className="fw-bold text-center">Content Marketing Packages</h2>
+            <CommonPlan />
+          </div>
+        </section>
+
 
         <Testimonials />
 

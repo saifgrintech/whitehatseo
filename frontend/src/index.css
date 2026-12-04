@@ -1662,3 +1662,7 @@ body, html {
   width: 100%;
   height: 265px; /* Shorts ratio */
 }
+
+.pagination{margin-top: 20px;}
+
+.blog_single_faq_section .accordion{padding:20px 15px; background-color: ;}

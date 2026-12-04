@@ -205,13 +205,7 @@ const GA4Single = () => {
                     </div>
                 </div>
 
-                <section className="seo-plan-section inner_padding">
-                    <div className="container">
-                        <h2 className="fw-bold text-center">GA4 Packages</h2>
-
-                        <CommonPlan />
-                    </div>
-                </section>
+               
 
                 <div className="features-section">
                     <div className="container">
@@ -276,6 +270,14 @@ const GA4Single = () => {
                         </div>
                     </div>
                 </div>
+
+                 <section className="seo-plan-section padding_bottom">
+                    <div className="container">
+                        <h2 className="fw-bold text-center">GA4 Packages</h2>
+
+                        <CommonPlan />
+                    </div>
+                </section>
 
                 <Testimonials />
 

@@ -206,14 +206,7 @@ const SMMSingle = () => {
                     </div>
                 </div>
 
-                <section className="seo-plan-section inner_padding">
-                    <div className="container">
-                        <h2 className="fw-bold text-center">SMM Packages</h2>
-
-                        <CommonPlan />
-                    </div>
-                </section>
-
+               
                 <div className="features-section">
                     <div className="container">
                         <div className="box d-flex flex-column align-items-center justify-content-center">
@@ -277,6 +270,15 @@ const SMMSingle = () => {
                         </div>
                     </div>
                 </div>
+
+                 <section className="seo-plan-section padding_bottom">
+                    <div className="container">
+                        <h2 className="fw-bold text-center">SMM Packages</h2>
+
+                        <CommonPlan />
+                    </div>
+                </section>
+
 
                 <Testimonials />
 

@@ -186,7 +186,81 @@ const SEOSingle = () => {
                     </div>
                 </div>
 
-                <section className="seo-plan-section inner_padding">
+              
+
+                <div className="features-section">
+                    <div className="container">
+                        <div className="box d-flex flex-column align-items-center justify-content-center">
+                            <h3>Our Complete SEO Services Include</h3>
+                            <div className="bar"></div>
+                            <p>
+                               Our complete <b>SEO services</b> are designed to cover every aspect of your online growth, from in-depth keyword research and technical SEO to content creation, <Link to='/services/link-building'>link building</Link>, and performance tracking. These <b>search engine optimization services</b> work together to improve your search engine rankings, enhance user experience, and drive more targeted traffic and conversions to your website.
+
+                            </p>
+                        </div>
+
+                        {/* Features */}
+                        <div className="col-12 mt-5">
+                            <div className="row">
+                                {(!data?.features || data.features.length === 0) && (
+                                    <div className="col-12 text-center ">
+                                        <p className="text-danger m-0">
+                                            Data not available, please try again later.
+                                        </p>
+                                    </div>
+                                )}
+
+                                {data?.features &&
+                                    data.features
+                                        .filter(
+                                            (feature) =>
+                                                feature.featureIcon?.trim() !== "" &&
+                                                feature.featureTitle?.trim() !== "" &&
+                                                feature.featureDesc?.trim() !== ""
+                                        )
+                                        .map((feature, index) => (
+                                            <div
+                                                className="col-lg-6 col-md-6 py-3"
+                                                key={feature._id || index}
+                                            >
+                                                <div className="card position-relative h-100">
+                                                    <div className="d-flex flex-column">
+                                                        <div
+                                                            className={`icons ${index % 2 !== 0 ? "icons2" : ""
+                                                                }`}
+                                                        >
+                                                            <i
+                                                                className={`${feature.featureIcon} icons-inner`}
+                                                            ></i>
+                                                        </div>
+
+                                                        <div className="input">
+                                                            <h4 className="card-title">
+                                                                {feature.featureTitle}
+                                                            </h4>
+                                                            <p className="card-text mt-2">
+                                                                {feature.featureDesc}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="service_details ">
+                    <div className=" works p-0">
+                        <div className="container">
+                            <CaseStudySlider />
+                        </div>
+                    </div>
+                </div>
+
+
+                  <section className="seo-plan-section padding_bottom">
                     <div className="container">
                         <h2 className="fw-bold text-center">Our SEO Packages</h2>
 
@@ -260,76 +334,6 @@ const SEOSingle = () => {
                     </div>
                 </section>
 
-                <div className="features-section">
-                    <div className="container">
-                        <div className="box d-flex flex-column align-items-center justify-content-center">
-                            <h3>Our Complete SEO Services Include</h3>
-                            <div className="bar"></div>
-                            <p>
-                               Our complete <b>SEO services</b> are designed to cover every aspect of your online growth, from in-depth keyword research and technical SEO to content creation, <Link to='/services/link-building'>link building</Link>, and performance tracking. These <b>search engine optimization services</b> work together to improve your search engine rankings, enhance user experience, and drive more targeted traffic and conversions to your website.
-
-                            </p>
-                        </div>
-
-                        {/* Features */}
-                        <div className="col-12 mt-5">
-                            <div className="row">
-                                {(!data?.features || data.features.length === 0) && (
-                                    <div className="col-12 text-center ">
-                                        <p className="text-danger m-0">
-                                            Data not available, please try again later.
-                                        </p>
-                                    </div>
-                                )}
-
-                                {data?.features &&
-                                    data.features
-                                        .filter(
-                                            (feature) =>
-                                                feature.featureIcon?.trim() !== "" &&
-                                                feature.featureTitle?.trim() !== "" &&
-                                                feature.featureDesc?.trim() !== ""
-                                        )
-                                        .map((feature, index) => (
-                                            <div
-                                                className="col-lg-6 col-md-6 py-3"
-                                                key={feature._id || index}
-                                            >
-                                                <div className="card position-relative h-100">
-                                                    <div className="d-flex flex-column">
-                                                        <div
-                                                            className={`icons ${index % 2 !== 0 ? "icons2" : ""
-                                                                }`}
-                                                        >
-                                                            <i
-                                                                className={`${feature.featureIcon} icons-inner`}
-                                                            ></i>
-                                                        </div>
-
-                                                        <div className="input">
-                                                            <h4 className="card-title">
-                                                                {feature.featureTitle}
-                                                            </h4>
-                                                            <p className="card-text mt-2">
-                                                                {feature.featureDesc}
-                                                            </p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        ))}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="service_details ">
-                    <div className=" works p-0">
-                        <div className="container">
-                            <CaseStudySlider />
-                        </div>
-                    </div>
-                </div>
 
                 <Testimonials />
 

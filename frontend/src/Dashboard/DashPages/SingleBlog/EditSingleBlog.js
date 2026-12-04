@@ -20,18 +20,27 @@ const EditSingleBlog = () => {
   const [description, setDescription] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
+  const [faqs, setFaqs] = useState([{ question: "", answer: "" }]);
+  
 
   useEffect(() => {
     const fetchBlogData = async () => {
       try {
         const response = await axios.get(`${BASE_URL}/single-blog/${id}`);
-        const { images, heading, description } = response.data;
+        const { images, heading, description, faqs: savedFaqs } = response.data;
 
         const imagePaths = images.map((image) => `/singleblogimg/${image}`);
         setImages(images); // Store original image filenames
         setImagePreviews(imagePaths);
         setHeading(heading);
         setDescription(description);
+
+        setFaqs(
+          savedFaqs && savedFaqs.length
+            ? savedFaqs
+            : [{ question: "", answer: "" }]
+        );
+
       } catch (error) {
         console.error("Error fetching blog data:", error);
         setErrorMessage("Error fetching blog data. Please try again.");
@@ -63,6 +72,18 @@ const EditSingleBlog = () => {
   };
 
 
+  const handleFaqChange = (index, field, value) => {
+    setFaqs((prev) =>
+      prev.map((faq, i) => (i === index ? { ...faq, [field]: value } : faq))
+    );
+  };
+
+  const addFaq = () => setFaqs((prev) => [...prev, { question: "", answer: "" }]);
+
+  const removeFaq = (index) =>
+    setFaqs((prev) => prev.filter((_, i) => i !== index));
+
+
   // HandleSubmit  function
 
   const handleSubmit = async (e) => {
@@ -81,6 +102,8 @@ const EditSingleBlog = () => {
   
       formData.append("heading", heading);
       formData.append("description", description);
+
+      formData.append("faqs", JSON.stringify(faqs));
   
       // Send the PUT request to update the blog
       const response = await axios.put(`${BASE_URL}/single-blog/${id}`, formData, {
@@ -98,8 +121,8 @@ const EditSingleBlog = () => {
       // Optionally, you can reset the form or states if needed
       setUploadedFiles([]); // Reset uploaded files
       setRemovedImages([]); // Reset removed images
-      setHeading("");       // Reset heading field
-      setDescription("");   // Reset description field
+      // setHeading("");       
+      // setDescription("");   
 
       setTimeout(() => {
         setSuccessMessage("");
@@ -202,13 +225,59 @@ const EditSingleBlog = () => {
                         id="description"
                       />
                     </div>
+
+                    <div className="mb-3">
+                      <div className="d-flex justify-content-between align-items-center mb-2">
+                        <label className="form-label mb-0">FAQs</label>
+                        <button
+                          type="button"
+                          className="btn btn-outline-primary btn-sm rounded-0"
+                          onClick={addFaq}
+                        >
+                          + Add FAQ
+                        </button>
+                      </div>
+
+                      {faqs.map((faq, index) => (
+                        <div key={index} className="border p-3 mb-3 position-relative">
+                          <div className="d-flex justify-content-between mb-2">
+                            <strong>FAQ {index + 1}</strong>
+                            {faqs.length > 1 && (
+                              <button
+                                type="button"
+                                className="btn btn-danger btn-sm rounded-0"
+                                onClick={() => removeFaq(index)}
+                              >
+                                Remove
+                              </button>
+                            )}
+                          </div>
+                          <input
+                            type="text"
+                            className="form-control mb-2"
+                            placeholder="Question"
+                            value={faq.question}
+                            onChange={(e) => handleFaqChange(index, "question", e.target.value)}
+                          />
+                          <textarea
+                            className="form-control"
+                            rows="3"
+                            placeholder="Answer"
+                            value={faq.answer}
+                            onChange={(e) => handleFaqChange(index, "answer", e.target.value)}
+                          />
+                        </div>
+                      ))}
+                    </div>
+
                   </div>
                 </div>
 
                 <div className="col-md-4 px-2">
                   <SmallCard />
                   <div className="bg-white p-4">
-                    <div className="mb-3">
+                    
+                    {/* <div className="mb-3">
                       <label htmlFor="image" className="form-label">
                         Images
                       </label>
@@ -258,18 +327,9 @@ const EditSingleBlog = () => {
                        
                       />
 
-                      {/* {uploadedFiles.length > 0 && (
-                        <div className="mt-2">
-                          <h6>Uploaded Files:</h6>
-                          <ul>
-                            {uploadedFiles.map((file, index) => (
-                              <li key={index}>{file.name}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      )} */}
+                    
 
-                    </div>
+                    </div> */}
 
                     <button type="submit" className="btn btn-primary rounded-0 mt-3">
                       Update
@@ -278,6 +338,8 @@ const EditSingleBlog = () => {
                     {successMessage && ( <h6 className="text-success mt-3">{successMessage}</h6> )}
                     {errorMessage && ( <h6 className="text-danger mt-3">{errorMessage}</h6> )}
                   </div>
+
+
                 </div>
               </div>
             </form>

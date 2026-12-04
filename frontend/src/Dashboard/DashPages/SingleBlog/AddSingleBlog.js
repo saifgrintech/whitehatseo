@@ -19,6 +19,8 @@ const AddSingleBlog = () => {
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
+  const [faqs, setFaqs] = useState([{ question: "", answer: "" }]);
+
   // Function to handle image uploads
   const handleImageUpload = (e) => {
     const files = Array.from(e.target.files);
@@ -33,6 +35,20 @@ const AddSingleBlog = () => {
     setImagePreview((prev) => prev.filter((_, i) => i !== index)); // Remove the preview from the state
   };
 
+  const handleFaqChange = (index, field, value) => {
+    setFaqs((prev) =>
+      prev.map((faq, i) => (i === index ? { ...faq, [field]: value } : faq))
+    );
+  };
+
+  const addFaq = () => setFaqs((prev) => [...prev, { question: "", answer: "" }]);
+
+  const removeFaq = (index) =>
+    setFaqs((prev) => prev.filter((_, i) => i !== index));
+
+  
+// Handlesubmit function
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -46,6 +62,7 @@ const AddSingleBlog = () => {
 
       formData.append("heading", heading);
       formData.append("description", description);
+      formData.append("faqs", JSON.stringify(faqs));
 
       const response = await axios.post(`${BASE_URL}/single-blog`, formData, {
         headers: {
@@ -62,6 +79,7 @@ const AddSingleBlog = () => {
       setImagePreview([]);
       setHeading("");
       setDescription("");
+      setFaqs([{ question: "", answer: "" }]);
       e.target.reset();
 
       // Hide success message after 2 seconds
@@ -161,13 +179,61 @@ const AddSingleBlog = () => {
                           id="description"
                         />
                       </div>
+
+                      <div className="mb-3">
+                        <div className="d-flex justify-content-between align-items-center mb-2">
+                          <label className="form-label mb-0">FAQs</label>
+                          <button
+                            type="button"
+                            className="btn btn-outline-primary btn-sm rounded-0"
+                            onClick={addFaq}
+                          >
+                            + Add FAQ
+                          </button>
+                        </div>
+
+                        {faqs.map((faq, index) => (
+                          <div key={index} className="border p-3 mb-3 position-relative">
+                            <div className="d-flex justify-content-between mb-2">
+                              <strong>FAQ {index + 1}</strong>
+                              {faqs.length > 1 && (
+                                <button
+                                  type="button"
+                                  className="btn btn-danger btn-sm rounded-0"
+                                  onClick={() => removeFaq(index)}
+                                >
+                                  Remove
+                                </button>
+                              )}
+                            </div>
+                            <input
+                              type="text"
+                              className="form-control mb-2"
+                              placeholder="Question"
+                              value={faq.question}
+                              onChange={(e) => handleFaqChange(index, "question", e.target.value)}
+                            />
+                            <textarea
+                              className="form-control"
+                              rows="3"
+                              placeholder="Answer"
+                              value={faq.answer}
+                              onChange={(e) => handleFaqChange(index, "answer", e.target.value)}
+                            />
+                          </div>
+                        ))}
+                      </div>
+
+
                     </div>
                   </div>
 
                   <div className="col-md-4 col-12 px-2">
                     <SmallCard />
+
                     <div className="bg-white p-4">
-                      <div className="mb-3">
+
+                      {/* <div className="mb-3">
                         <label htmlFor="image" className="form-label">
                           Image
                         </label>
@@ -214,9 +280,8 @@ const AddSingleBlog = () => {
                           onChange={handleImageUpload}
                           accept="image/*"
                           multiple
-                          required
                         />
-                      </div>
+                      </div> */}
 
                       <button
                         type="submit"
@@ -231,7 +296,9 @@ const AddSingleBlog = () => {
                         <h6 className="text-danger mt-3">{errorMessage}</h6>
                       )}
                     </div>
+                    
                   </div>
+
                 </div>
               </form>
             </div>

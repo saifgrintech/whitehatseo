@@ -209,7 +209,73 @@ const PPCSingle = () => {
                     </div>
                 </div>
 
-                <section className="seo-plan-section  inner_padding">
+               
+
+                <div className="features-section">
+                    <div className="container">
+                        <div className="box d-flex flex-column align-items-center justify-content-center">
+                            <h2>PPC Features </h2>
+                            <div className="bar"></div>
+                            <p>
+                                WhiteHatSeo agency can provide several strategic advantages for
+                                businesses looking to improve their online presence and drive
+                                more traffic to their websites.
+                            </p>
+                        </div>
+
+                        {/* Features */}
+                        <div className="col-12 mt-5">
+                            <div className="row">
+                                {data?.features &&
+                                    data.features
+                                        .filter(
+                                            (feature) =>
+                                                feature.featureIcon?.trim() !== "" &&
+                                                feature.featureTitle?.trim() !== "" &&
+                                                feature.featureDesc?.trim() !== ""
+                                        )
+                                        .map((feature, index) => (
+                                            <div
+                                                className="col-lg-6 col-md-6 py-3"
+                                                key={feature._id || index}
+                                            >
+                                                <div className="card position-relative h-100">
+                                                    <div className="d-flex flex-column">
+                                                        <div
+                                                            className={`icons ${index % 2 !== 0 ? "icons2" : ""
+                                                                }`}
+                                                        >
+                                                            <i
+                                                                className={`${feature.featureIcon} icons-inner`}
+                                                            ></i>
+                                                        </div>
+
+                                                        <div className="input">
+                                                            <Link className="card-title">
+                                                                {feature.featureTitle}
+                                                            </Link>
+                                                            <p className="card-text mt-2">
+                                                                {feature.featureDesc}
+                                                            </p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div className="service_details ">
+                    <div className=" works p-0">
+                        <div className="container">
+                            <CaseStudySlider />
+                        </div>
+                    </div>
+                </div>
+
+                 <section className="seo-plan-section  padding_bottom">
                     <div className="container">
                     <h2 className="fw-bold text-center">Our PPC Packages</h2>
                     <div className="row g-4 mt-4">
@@ -281,70 +347,6 @@ const PPCSingle = () => {
                     </div>
                     </div>
                 </section>
-
-                <div className="features-section">
-                    <div className="container">
-                        <div className="box d-flex flex-column align-items-center justify-content-center">
-                            <h2>PPC Features </h2>
-                            <div className="bar"></div>
-                            <p>
-                                WhiteHatSeo agency can provide several strategic advantages for
-                                businesses looking to improve their online presence and drive
-                                more traffic to their websites.
-                            </p>
-                        </div>
-
-                        {/* Features */}
-                        <div className="col-12 mt-5">
-                            <div className="row">
-                                {data?.features &&
-                                    data.features
-                                        .filter(
-                                            (feature) =>
-                                                feature.featureIcon?.trim() !== "" &&
-                                                feature.featureTitle?.trim() !== "" &&
-                                                feature.featureDesc?.trim() !== ""
-                                        )
-                                        .map((feature, index) => (
-                                            <div
-                                                className="col-lg-6 col-md-6 py-3"
-                                                key={feature._id || index}
-                                            >
-                                                <div className="card position-relative h-100">
-                                                    <div className="d-flex flex-column">
-                                                        <div
-                                                            className={`icons ${index % 2 !== 0 ? "icons2" : ""
-                                                                }`}
-                                                        >
-                                                            <i
-                                                                className={`${feature.featureIcon} icons-inner`}
-                                                            ></i>
-                                                        </div>
-
-                                                        <div className="input">
-                                                            <Link className="card-title">
-                                                                {feature.featureTitle}
-                                                            </Link>
-                                                            <p className="card-text mt-2">
-                                                                {feature.featureDesc}
-                                                            </p>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        ))}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="service_details ">
-                    <div className=" works p-0">
-                        <div className="container">
-                            <CaseStudySlider />
-                        </div>
-                    </div>
-                </div>
 
                 <Testimonials />
 

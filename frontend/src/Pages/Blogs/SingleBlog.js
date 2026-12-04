@@ -154,6 +154,22 @@ const SingleBlog = () => {
         <meta property="og:type" content="article" />
         <meta property="og:url" content={seo.canonical} />
         <meta property="og:site_name" content="Whitehat SEO" />
+
+
+        {data.faqs && data.faqs.length > 0 && (
+          <script type="application/ld+json">
+            {JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              mainEntity: data.faqs.map((f) => ({
+                "@type": "Question",
+                name: f.question,
+                acceptedAnswer: { "@type": "Answer", text: f.answer },
+              })),
+            })}
+          </script>
+        )}
+
       </Helmet>
 
 
@@ -240,10 +256,45 @@ const SingleBlog = () => {
                 (<div className="spinner-grow text-primary" role="status">
                   <span className="visually-hidden">Loading...</span>
                 </div>) : error ? (<p>Error: {error}</p>) : (
-                  <>
-                    <h1>{data.heading}</h1>
-                    <div className="blog_content" dangerouslySetInnerHTML={{ __html: blogContent }}></div>
-                  </>
+                 <>
+                  <h1>{data.heading}</h1>
+                  <div className="blog_content" dangerouslySetInnerHTML={{ __html: blogContent }}></div>
+
+                  {data.faqs && data.faqs.length > 0 && (
+                    <div className="blog_single_faq_section pt-5 w-100">
+                      <h2 className=" mb-4">Frequently Asked Questions</h2>
+
+                      <div className="accordion" id="faqAccordion">
+                        {data.faqs.map((faq, index) => (
+                          <div className="accordion-item mb-3" key={index}>
+                            <h2 className="accordion-header" id={`heading${index}`}>
+                              <button
+                                className={`accordion-button ${index === 0 ? "" : "collapsed"}`}
+                                type="button"
+                                data-bs-toggle="collapse"
+                                data-bs-target={`#collapse${index}`}
+                                aria-expanded={index === 0 ? "true" : "false"}
+                                aria-controls={`collapse${index}`}
+                              >
+                              <span className="me-2">{index +1}.</span> {faq.question}
+                              </button>
+                            </h2>
+                            <div
+                              id={`collapse${index}`}
+                              className={`accordion-collapse collapse ${index === 0 ? "show" : ""}`}
+                              aria-labelledby={`heading${index}`}
+                              data-bs-parent="#faqAccordion"
+                            >
+                              <div className="accordion-body pt-0" style={{ whiteSpace: "pre-line" }}>
+                                {faq.answer}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </>
                 )}
             </div>
             <div className="col-xl-4 col-lg-5 ps-lg-5">

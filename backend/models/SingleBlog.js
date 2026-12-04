@@ -1,6 +1,15 @@
 const mongoose = require("mongoose");
 const slugify = require("slugify");
 
+const faqSchema = new mongoose.Schema(
+  {
+    question: { type: String, required: true, trim: true },
+    answer: { type: String, required: true, trim: true },
+  },
+  { _id: false }
+);
+
+
 const blogSchema = new mongoose.Schema({
   heading: {
     type: String,
@@ -13,6 +22,10 @@ const blogSchema = new mongoose.Schema({
   images: { // Changed 'image' to 'images' to reflect multiple uploads
     type: [String], // Array of strings to hold multiple image URLs
     // required: true,
+  },
+   faqs: {
+    type: [faqSchema],
+    default: [],
   },
   slug: {
     type: String,
