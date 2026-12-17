@@ -1,0 +1,310 @@
+/* =========================================================
+   Layout + section headings
+   ========================================================= */
+.nyc-section { padding: 76px 0; }
+.nyc-white { background: #fff; }
+.nyc-tint { background: #f4f8fc; }
+.nyc-dark { background: linear-gradient(135deg,#071d3c,#0b4f7e); color: #fff; }
+.nyc-page h2 { color: #142a50; font-size: 32px; font-weight: 600; line-height: 1.25; }
+.nyc-head { max-width: 780px; margin: 0 auto 44px; text-align: center; }
+.nyc-head h2::after { content: ""; display: block; width: 58px; height: 4px; margin: 16px auto 0; border-radius: 4px; background: linear-gradient(90deg,#0d96de,#38c8ff); }
+.nyc-head p { margin-top: 14px; font-size: 17px; }
+
+/* =========================================================
+   Text colours
+   ========================================================= */
+.nyc-page .nyc-dark h1,
+.nyc-page .nyc-dark h2,
+.nyc-page .nyc-dark .nyc-head p,
+.nyc-page .nyc-hero > .container > p,
+.nyc-page .nyc-hero li,
+.nyc-page .nyc-dark.nyc-banner p,
+.nyc-page .nyc-stats strong,
+.nyc-page .nyc-stats span { color: #fff !important; }
+.nyc-page .nyc-hero > .container > p { max-width: 640px; margin: 0 auto; font-size: 19px; opacity: .92; }
+
+/* =========================================================
+   Hero
+   ========================================================= */
+.nyc-page .nyc-hero { padding: 165px 0 64px; text-align: center; background: radial-gradient(ellipse,rgba(5,30,66,.85),rgba(7,55,102,.45)), #071d3c url("https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=2000&q=80") center/cover; }
+.nyc-hero h1 { max-width: 820px; margin: 0 auto 18px; font-size: clamp(34px,4.6vw,54px); font-weight: 700; line-height: 1.15; }
+.nyc-hero ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 26px 0; padding: 0; list-style: none; }
+.nyc-hero li { padding: 9px 18px; border: 1px solid rgba(255,255,255,.35); border-radius: 30px; background: rgba(5,30,66,.5); backdrop-filter: blur(4px); transition: .25s; }
+.nyc-hero li:hover { transform: translateY(-3px); background: #0d96de; }
+.nyc-hero li i { margin-right: 8px; }
+
+.nyc-btn { display: inline-block; padding: 14px 32px; border-radius: 40px; background: linear-gradient(135deg,#0d96de,#0a7fc0); color: #fff; font-weight: 600; text-transform: uppercase; letter-spacing: .3px; text-decoration: none; box-shadow: 0 2px 6px rgba(13,150,222,.25); transition: .25s; }
+.nyc-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 8px rgba(13,150,222,.3); color: #fff; }
+.nyc-btn--ghost { background: transparent; border: 2px solid rgba(255,255,255,.6); box-shadow: none; }
+.nyc-btn--ghost:hover { background: #fff; border-color: #fff; color: #0b4f7e; box-shadow: none; }
+
+.nyc-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-bottom: 28px; }
+.nyc-badges div { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 10px; background: #fff; color: #142a50; font-weight: 600; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.nyc-badges i { color: #0d96de; font-size: 22px; }
+
+.nyc-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-top: 44px; }
+.nyc-stat { min-width: 190px; padding: 20px 28px; border: 1px solid rgba(255,255,255,.22); border-radius: 16px;
+     /* background: rgba(255,255,255,.08); */
+      backdrop-filter: blur(6px); }
+.nyc-stats strong { display: block; font-size: 44px; font-weight: 700; line-height: 1.1; }
+.nyc-stats span { font-size: 14px; opacity: .85; }
+
+/* =========================================================
+   Trusted tool logos
+   ========================================================= */
+.nyc-logo { display: flex; align-items: center; justify-content: center; height: 92px; padding: 16px 20px; border: 1px solid #e3ebf4; border-radius: 14px; background: #fff; text-align: center; transition: .25s; }
+.nyc-logo:hover { border-color: #0d96de; }
+.nyc-logo > img { max-width: 100%; max-height: 54px; object-fit: contain; }
+.nyc-logo-chip { display: inline-flex; align-items: center; gap: 10px; color: #142a50; }
+.nyc-logo-chip img { width: 34px; height: 34px; object-fit: contain; }
+.nyc-logo-chip b, .nyc-logo-name { color: #142a50; font-size: 15px; line-height: 1.2; text-align: left; }
+
+/* =========================================================
+   Area / image block
+   ========================================================= */
+.nyc-image { width: 100%; height: 460px; object-fit: cover; border-radius: 20px; box-shadow: 0 4px 12px rgba(7,29,60,.12); }
+.nyc-areas { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 14px; margin-top: 24px; }
+.nyc-areas div { padding: 16px 18px; border-left: 4px solid #0d96de; border-radius: 10px; background: #f4f8fc; transition: .25s; }
+.nyc-areas div:hover { background: #e8f6fd; transform: translateX(4px); }
+.nyc-areas strong, .nyc-areas span { display: block; }
+.nyc-areas strong { color: #142a50; }
+.nyc-areas span { font-size: 13px; color: #4f5d72; }
+
+/* =========================================================
+   Cards: base
+   ========================================================= */
+.nyc-card { position: relative; height: 100%; padding: 30px; border: 1px solid #e3ebf4; border-radius: 16px; background: #fff; color: #4f5d72; transition: .3s; }
+.nyc-card h3 { color: #142a50; font-size: 19px; font-weight: 700; }
+.nyc-card ul { padding: 0; margin: 16px 0 0; list-style: none; }
+.nyc-card li { margin-bottom: 8px; }
+.nyc-card li i { margin-right: 9px; color: #0d96de; }
+
+/* Accent cards (What you get from us) */
+.nyc-card--accent { overflow: hidden; }
+.nyc-card--accent::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg,#0d96de,#38c8ff); transform: scaleX(.25); transform-origin: left; transition: transform .35s; }
+.nyc-card--accent > i { display: inline-grid; width: 54px; height: 54px; margin-bottom: 18px; place-items: center; border-radius: 16px; background: linear-gradient(135deg,#0d96de,#38c8ff); color: #fff; font-size: 22px; }
+.nyc-card--accent:hover { transform: translateY(-4px); border-color: #bfe3f8; box-shadow: 0 4px 12px rgba(7,29,60,.08); }
+.nyc-card--accent:hover::before { transform: scaleX(1); }
+
+/* Service cards */
+.nyc-card--service { padding-top: 28px; background: linear-gradient(180deg,#fff 0%,#f6fbff 100%); border-left: 4px solid #0d96de; }
+.nyc-service-top { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.nyc-service-top i { display: grid; flex: 0 0 48px; width: 48px; height: 48px; place-items: center; border-radius: 50%; background: #071d3c; color: #38c8ff; font-size: 18px; transition: .3s; }
+.nyc-service-top h3 { margin: 0; font-size: 20px; }
+.nyc-card--service:hover { transform: translateY(-4px); box-shadow: 0 4px 12px rgba(7,29,60,.08); }
+.nyc-card--service:hover .nyc-service-top i { background: #0d96de; color: #fff; transform: rotate(-8deg) scale(1.06); }
+
+/* Glass cards (dark sections) */
+.nyc-card--glass { border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.07); backdrop-filter: blur(6px); }
+.nyc-card--glass > i { display: inline-grid; width: 52px; height: 52px; margin-bottom: 18px; place-items: center; border-radius: 14px; background: rgba(56,200,255,.16); color: #38c8ff; font-size: 21px; }
+.nyc-page .nyc-card--glass h3 { color: #fff; }
+.nyc-page .nyc-card--glass p { color: rgba(255,255,255,.8); }
+.nyc-card--glass:hover { transform: translateY(-4px); border-color: #38c8ff; background: rgba(255,255,255,.12); }
+
+/* Tool cards (CheckSiteRank) */
+.nyc-card--tool { display: flex; align-items: center; gap: 18px; padding: 24px; text-decoration: none; }
+.nyc-card--tool > i { display: grid; flex: 0 0 56px; width: 56px; height: 56px; place-items: center; border-radius: 16px; background: var(--c); color: #fff; font-size: 22px; }
+.nyc-card--tool > div { flex: 1; }
+.nyc-card--tool h3 { margin-bottom: 4px; font-size: 18px; }
+.nyc-card--tool p { margin: 0; font-size: 14px; }
+.nyc-card--tool > em { color: var(--c); font-size: 16px; transition: transform .25s; }
+.nyc-card--tool:hover { transform: translateY(-4px); border-color: var(--c); box-shadow: 0 4px 12px rgba(7,29,60,.08); }
+.nyc-card--tool:hover > em { transform: translateX(5px); }
+.nyc-eyebrow { display: inline-block; margin-bottom: 14px; padding: 6px 16px; border-radius: 30px; background: #e8f6fd; color: #087ab8; font-size: 13px; font-weight: 700; }
+
+/* =========================================================
+   Process steps (dark)
+   ========================================================= */
+.nyc-steps { display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 20px; padding: 0; list-style: none; counter-reset: step; }
+.nyc-steps li { position: relative; counter-increment: step; padding: 26px; border: 1px solid rgba(255,255,255,.18); border-radius: 16px; background: rgba(255,255,255,.07); transition: .3s; }
+.nyc-steps li:hover { transform: translateY(-6px); border-color: #38c8ff; background: rgba(255,255,255,.12); }
+.nyc-steps li::before { content: counter(step); display: grid; width: 44px; height: 44px; margin-bottom: 16px; place-items: center; border-radius: 50%; background: linear-gradient(135deg,#0d96de,#38c8ff); color: #fff; font-weight: 700; }
+.nyc-page .nyc-steps h3 { color: #fff; font-size: 19px; }
+.nyc-page .nyc-steps p { margin: 0; color: rgba(255,255,255,.8); }
+
+/* =========================================================
+   Industry photo cards
+   ========================================================= */
+.nyc-photo { position: relative; height: 320px; overflow: hidden; border-radius: 18px; background: #071d3c; box-shadow: 0 2px 8px rgba(7,29,60,.12); }
+.nyc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.nyc-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg,rgba(7,29,60,.05) 20%,rgba(7,29,60,.92) 100%); }
+.nyc-photo-body { position: absolute; inset: auto 0 0 0; z-index: 1; padding: 24px; }
+.nyc-photo-body i { display: inline-grid; width: 42px; height: 42px; margin-bottom: 12px; place-items: center; border-radius: 12px; background: #0d96de; color: #fff; }
+.nyc-page .nyc-photo h3 { margin-bottom: 6px; color: #fff; font-size: 20px; }
+.nyc-page .nyc-photo p { margin: 0; color: rgba(255,255,255,.88); font-size: 14px; }
+.nyc-photo:hover img { transform: scale(1.08); }
+
+/* =========================================================
+   FAQ accordion (+ / -)
+   ========================================================= */
+.nyc-page details { overflow: hidden; padding: 0; border: 1px solid #e3ebf4; border-radius: 14px; background: #fff; transition: .25s; }
+.nyc-page details:hover { border-color: #bfe3f8; }
+.nyc-page details[open] { border-color: #0d96de; }
+.nyc-page summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; color: #142a50; font-weight: 600; font-size: 17px; cursor: pointer; list-style: none; }
+.nyc-page summary::-webkit-details-marker { display: none; }
+.nyc-page summary::after { content: "+"; display: grid; flex: 0 0 36px; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: #e8f6fd; color: #0d96de; font-size: 24px; font-weight: 400; line-height: 1; transition: .25s; }
+.nyc-page details[open] summary::after { content: "\2212"; background: #0d96de; color: #fff; transform: rotate(180deg); }
+.nyc-page details[open] summary { color: #0d96de; }
+.nyc-page details p { margin: 0; padding: 0 24px 22px; }
+
+/* =========================================================
+   CTA banner
+   ========================================================= */
+.nyc-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 44px; border-radius: 22px; }
+.nyc-cta { position: relative; overflow: hidden; box-shadow: 0 4px 12px rgba(7,29,60,.15); }
+.nyc-cta::before, .nyc-cta::after { content: ""; position: absolute; border-radius: 50%; background: rgba(56,200,255,.14); }
+.nyc-cta::before { width: 280px; height: 280px; top: -120px; right: -60px; }
+.nyc-cta::after { width: 180px; height: 180px; bottom: -90px; left: 30%; }
+.nyc-cta > * { position: relative; z-index: 1; }
+.nyc-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+/* =========================================================
+   Responsive + motion
+   ========================================================= */
+@media (max-width: 767px) {
+  .nyc-section { padding: 52px 0; }
+  .nyc-page .nyc-hero { padding-top: 130px; }
+  .nyc-image { height: 300px; }
+  .nyc-photo { height: 280px; }
+  .nyc-stat { min-width: 140px; padding: 16px 20px; }
+  .nyc-banner { padding: 30px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nyc-card, .nyc-card *, .nyc-steps li, .nyc-hero li, .nyc-photo img, .nyc-logo, .nyc-btn { transition: none !important; }
+}
+
+/* =========================================================
+   TEXT COLOUR OVERRIDES (keep this block LAST)
+   The site's global CSS forces paragraph text to black, so these
+   rules are scoped to this page's own sections and use !important.
+   Case-study and testimonial sliders are not affected.
+   ========================================================= */
+
+/* 1) Default: light sections (white / tint) */
+.nyc-page .nyc-section p,
+.nyc-page .nyc-section li,
+.nyc-page .nyc-section .nyc-areas span { color: #4f5d72 !important; }
+.nyc-page .nyc-section h2,
+.nyc-page .nyc-section h3,
+.nyc-page .nyc-section summary,
+.nyc-page .nyc-section .nyc-areas strong,
+.nyc-page .nyc-section .nyc-logo-chip b,
+.nyc-page .nyc-section .nyc-logo-name { color: #142a50 !important; }
+.nyc-page .nyc-section details[open] summary { color: #0d96de !important; }
+.nyc-page .nyc-section .nyc-eyebrow { color: #087ab8 !important; }
+
+/* 2) Dark sections, hero and dark banner: white text */
+.nyc-page .nyc-dark h1,
+.nyc-page .nyc-dark h2,
+.nyc-page .nyc-dark h3,
+.nyc-page .nyc-dark .nyc-head p,
+.nyc-page .nyc-dark .nyc-banner p,
+.nyc-page .nyc-dark.nyc-banner p,
+.nyc-page .nyc-hero > .container > p,
+.nyc-page .nyc-hero li,
+.nyc-page .nyc-stats strong { color: #fff !important; }
+
+.nyc-page .nyc-section.nyc-dark p,
+.nyc-page .nyc-section.nyc-dark li,
+.nyc-page .nyc-section.nyc-dark .nyc-card p,
+.nyc-page .nyc-section.nyc-dark .nyc-steps p,
+.nyc-page .nyc-section.nyc-dark .nyc-steps li,
+.nyc-page .nyc-section .nyc-banner.nyc-dark p,
+.nyc-page .nyc-stats span { color: rgba(255,255,255,.85) !important; }
+
+.nyc-page .nyc-section.nyc-dark h2,
+.nyc-page .nyc-section.nyc-dark h3,
+.nyc-page .nyc-section .nyc-banner.nyc-dark h2 { color: #fff !important; }
+
+/* 3) Industry photo cards: white text over the image */
+.nyc-page .nyc-section .nyc-photo h3 { color: #fff !important; }
+.nyc-page .nyc-section .nyc-photo p { color: rgba(255,255,255,.9) !important; }
+
+/* 4) Buttons keep white text */
+.nyc-page .nyc-btn,
+.nyc-page .nyc-btn:hover { color: #fff !important; }
+.nyc-page .nyc-btn--ghost:hover { color: #0b4f7e !important; }
+
+/* 5) Hero badges (white pills) */
+.nyc-page .nyc-badges div { color: #142a50 !important; }
+
+/* 6) Main section headings: 32px / 600 (beats global heading styles) */
+.nyc-page .nyc-section h2 { font-size: 32px !important; font-weight: 600 !important; line-height: 1.25 !important; }
+
+
+/* =========================================================
+   Featured logo (CheckSiteRank) in the tools slider
+   ========================================================= */
+.nyc-logo { position: relative; }
+.nyc-logo--featured { border: 2px solid #0d96de; background: linear-gradient(180deg,#fff,#eaf7fe); }
+.nyc-logo--featured > img { max-height: 62px; }
+.nyc-logo--featured .nyc-logo-chip img { width: 40px; height: 40px; }
+.nyc-logo-badge { position: absolute; top: -11px; left: 50%; transform: translateX(-50%); padding: 2px 12px; border-radius: 20px; background: #0d96de; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.nyc-page .nyc-logo-badge { color: #fff !important; }
+
+/* =========================================================
+   Proven results / case study slider
+   ========================================================= */
+.nyc-proof { padding: 76px 0 64px; background: #02143a; }
+.nyc-proof-head { max-width: 820px; margin: 0 auto 40px; text-align: center; }
+.nyc-proof-swiper { padding-bottom: 52px; }
+.nyc-proof-swiper .swiper-pagination-bullet { width: 10px; height: 10px; background: #fff; opacity: .35; }
+.nyc-proof-swiper .swiper-pagination-bullet-active { background: #0d96de; opacity: 1; }
+
+.nyc-proof-card { position: relative; display: grid; grid-template-columns: 52% 48%; overflow: hidden; border: 1px solid rgba(255,255,255,.14); border-radius: 18px; background: #032e63; }
+.nyc-proof-info { position: relative; padding: 0 0 32px; }
+.nyc-proof-tag { display: inline-block; padding: 9px 16px; background: #0d96de; font-weight: 600; font-size: 14px; }
+.nyc-proof-body { padding: 24px 26px 0; }
+.nyc-proof-pill { display: inline-block; max-width: 100%; margin-bottom: 18px; padding: 8px 14px; border-radius: 10px; background: #0d96de; font-size: 13px; word-break: break-all; }
+.nyc-proof-line { margin-bottom: 8px; font-size: 15px; line-height: 1.55; }
+.nyc-proof-result { margin: 6px 0 14px; font-size: 28px; font-weight: 600; line-height: 1.2; }
+
+.nyc-proof-table { width: 100%; margin: 22px 0 26px; overflow: hidden; border-collapse: collapse; border-radius: 10px; background: #fff; }
+.nyc-proof-table th, .nyc-proof-table td { padding: 10px 14px; border-bottom: 1px solid #dfe7f0; font-size: 14px; text-align: left; }
+.nyc-proof-table th { font-size: 15px; font-weight: 600; background: #f1f6fb; }
+.nyc-proof-table tr:last-child td { border-bottom: 0; }
+.nyc-proof-table th:last-child, .nyc-proof-table td:last-child { width: 28%; }
+
+.nyc-proof-btn { display: inline-block; padding: 12px 34px; border: 2px solid #38c8ff; border-radius: 40px; background: linear-gradient(135deg,#0d96de,#0a7fc0); font-weight: 600; text-decoration: none; transition: .25s; }
+.nyc-proof-btn:hover { transform: translateY(-1px); background: #0a7fc0; }
+
+.nyc-proof-media { position: relative; min-height: 340px; background: linear-gradient(135deg,#0b4f7e,#071d3c); }
+.nyc-proof-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: left top; background: #fff; }
+
+.nyc-proof-stats { position: absolute; top: 30px; left: 52%; z-index: 2; display: flex; gap: 40px; padding: 18px 34px; transform: translateX(-50%); border-radius: 16px; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.2); text-align: center; }
+.nyc-proof-stats strong { display: block; font-size: 26px; font-weight: 600; line-height: 1.2; }
+.nyc-proof-stats span { display: block; max-width: 120px; margin: 2px auto 0; font-size: 11px; line-height: 1.3; }
+
+@media (max-width: 991px) {
+  .nyc-proof-card { grid-template-columns: 1fr; }
+  .nyc-proof-media { min-height: 260px; }
+  .nyc-proof-stats { position: static; margin: 0 20px 20px; transform: none; justify-content: center; order: 3; }
+  .nyc-proof-media { order: 2; }
+}
+@media (max-width: 767px) {
+  .nyc-proof { padding: 52px 0 48px; }
+  .nyc-proof-body { padding: 20px 18px 0; }
+}
+
+/* Proof section text colours (beat global styles) */
+.nyc-page .nyc-proof h2 { color: #fff !important; font-size: 32px !important; font-weight: 600 !important; line-height: 1.25 !important; }
+.nyc-page .nyc-proof .nyc-grad { background: linear-gradient(90deg,#38c8ff,#0d96de); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent !important; }
+.nyc-page .nyc-proof-head p { margin-top: 14px; color: rgba(255,255,255,.88) !important; font-size: 16px; }
+.nyc-page .nyc-proof-tag,
+.nyc-page .nyc-proof-pill,
+.nyc-page .nyc-proof-pill b,
+.nyc-page .nyc-proof-btn,
+.nyc-page .nyc-proof-btn:hover { color: #fff !important; }
+.nyc-page .nyc-proof-line,
+.nyc-page .nyc-proof-line b { color: #fff !important; }
+.nyc-page .nyc-proof-result { color: #38b6ff !important; }
+.nyc-page .nyc-proof-table th,
+.nyc-page .nyc-proof-table td { color: #142a50 !important; }
+.nyc-page .nyc-proof-stats strong { color: #142a50 !important; }
+.nyc-page .nyc-proof-stats span { color: #4f5d72 !important; }
+
+/* Logos slider: leave room so the "Our tool" badge is not clipped */
+.nyc-page .nyc-logos-swiper { padding: 18px 4px 6px; }
+
+/* Featured CheckSiteRank tile (higher priority so the highlight always shows) */
+.nyc-page .nyc-logo.nyc-logo--featured { border: 2px solid #0d96de !important; background: linear-gradient(180deg,#fff,#e6f5fd) !important; box-shadow: 0 0 0 4px rgba(13,150,222,.15); }

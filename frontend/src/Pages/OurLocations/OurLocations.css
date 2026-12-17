@@ -1,0 +1,198 @@
+.our-locations-page { color: #17243b; }
+
+.loc-hero {
+  padding: 165px 0 64px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at center, rgba(5,30,66,.82), rgba(7,55,102,.6) 55%, rgba(7,55,102,.3)),
+    #071d3c url("https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=2000&q=80") center / cover;
+}
+.loc-hero h1 { max-width: 900px; margin-bottom: 20px; color: #fff; font-size: clamp(34px, 4.4vw, 54px); font-weight: 700; line-height: 1.14; }
+.loc-hero p { max-width: 610px; margin-bottom: 12px; color: rgba(255,255,255,.9); line-height: 1.75; }
+
+.loc-points { display: grid; gap: 12px; margin: 26px 0 30px; padding: 0; list-style: none; font-weight: 600; }
+.loc-points li { display: flex; align-items: center; gap: 12px; }
+.loc-points i { display: grid; flex: 0 0 26px; height: 26px; place-items: center; border-radius: 50%; background: #fff; color: #071d3c; font-size: 13px; }
+
+.loc-actions { display: flex; flex-wrap: wrap; gap: 18px; }
+.loc-btn { display: inline-block; padding: 15px 30px; border: 1px solid #0d96de; border-radius: 40px; background: #0d96de; color: #fff; font-size: 15px; font-weight: 600; text-align: center; text-decoration: none; text-transform: uppercase;}
+.loc-btn:hover { border-color: #087ab8; background: #087ab8; color: #fff; }
+.loc-btn--ghost { border-color: #fff; background: transparent; }
+.loc-btn--small { align-self: flex-start; margin-top: auto; padding: 9px 22px; font-size: 14px; }
+.loc-btn--light { flex-shrink: 0; border-color: #fff; background: #fff; color: #075789; }
+.loc-btn.loc-btn--light:hover { border-color: #83d2ff; background: #e8f6fd; color: #075789; }
+
+
+.loc-markets { padding: 76px 0; background: #f4f8fc; }
+.loc-heading { max-width: 760px; margin: 0 auto 40px; text-align: center; }
+.loc-heading h2 { color: #142a50; font-size: clamp(28px, 3.2vw, 40px); font-weight: 700; }
+.loc-heading p { color: #5d6a7c; }
+
+.loc-card { display: flex; flex-direction: column; height: 100%; padding: 26px; border: 1px solid #e3ebf4; border-radius: 14px; background: #fff; box-shadow: 0 8px 24px rgba(25,56,91,.06); }
+.loc-card h3 { color: #142a50; font-size: 21px; font-weight: 700; }
+.loc-card p { color: #4f5d72; font-size: 14px; line-height: 1.75; }
+.loc-card__links a { display: inline-block; margin-left: 10px; color: #087ebd; }
+
+.loc-cta { padding: 64px 0 64px; }
+.loc-cta__box { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 38px 42px; border-radius: 16px; background: linear-gradient(115deg, #071d3c, #0d96de); color: #fff; }
+.loc-cta h2 { color: #fff; font-size: clamp(26px, 3vw, 32px); font-weight: 700; }
+.loc-cta p { max-width: 640px; margin: 0; }
+
+.our-locations-page a:focus-visible { outline: 3px solid #83d2ff; outline-offset: 3px; }
+
+@media (max-width: 767.98px) {
+  .loc-hero { padding: 130px 0 48px; }
+  .loc-cta__box { flex-direction: column; align-items: flex-start; padding: 28px 24px; }
+}
+
+/* Beats the site-wide paragraph colour on dark backgrounds */
+.our-locations-page .loc-hero p,
+.our-locations-page .loc-cta p { color: #fff !important; }
+
+.our-locations-page main h1, .our-locations-page main h2 { font-weight: 600 !important; }
+.our-locations-page main h3 { font-weight: 600 !important; }
+
+
+.loc-card { position: relative; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.loc-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: linear-gradient(90deg,#071d3c,#0d96de); transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+.loc-card:hover { transform: translateY(-6px); border-color: #9fd4f3; box-shadow: 0 18px 36px rgba(13,90,150,.16); }
+.loc-card:hover::before { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) { .loc-card, .loc-card::before { transition: none; } .loc-card:hover { transform: none; } }
+
+.loc-hero__center { text-align: center; }
+.loc-hero__center h1, .loc-hero__center p { margin-left: auto; margin-right: auto; text-shadow: 0 2px 14px rgba(0,0,0,.35); }
+.loc-hero__center h1 { max-width: 900px; }
+.loc-hero__center p { max-width: 750px; }
+.loc-hero__center .loc-points { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 900px; margin-left: auto; margin-right: auto; }
+.loc-hero__center .loc-points li { padding: 8px 18px 8px 8px; border: 1px solid rgba(255,255,255,.3); border-radius: 40px; background: rgba(5,30,66,.45); text-align: left; font-size: 14px; }
+.loc-hero__center .loc-actions { justify-content: center; }
+
+.our-locations-page .loc-hero { padding-bottom: 130px; }
+.loc-stats { position: relative; z-index: 2; margin-top: -62px; }
+.loc-stats dl { display: grid; grid-template-columns: repeat(4,1fr); margin: 0; padding: 26px 0; border-radius: 16px; background: #fff; box-shadow: 0 18px 44px rgba(7,29,60,.16); }
+.loc-stats dl > div { display: grid; grid-template-columns: auto auto; justify-content: center; align-content: center; column-gap: 16px; padding: 0 14px; border-left: 1px solid #e3ebf4; }
+.loc-stats dl > div:first-child { border: 0; }
+.loc-stats i { grid-row: span 2; align-self: center; display: grid; width: 48px; height: 48px; place-items: center; border-radius: 12px; background: #e8f6fd; color: #0d96de; font-size: 20px; }
+.loc-stats dt { color: #142a50; font-size: 30px; font-weight: 600; line-height: 1.2; }
+.loc-stats dd { margin: 0; color: #5d6a7c; font-size: 13px; }
+
+.loc-card__head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.loc-card__head h3 { margin: 0; font-size: 20px; }
+.loc-card__head i { display: grid; flex: 0 0 42px; height: 42px; place-items: center; border-radius: 12px; background: #e8f6fd; color: #0d96de; transition: background-color .25s, color .25s; }
+.loc-card:hover .loc-card__head i { background: #0d96de; color: #fff; }
+.loc-card__links a { margin: 0 0 6px 8px; padding: 2px 11px; border-radius: 20px; background: #eef7fd; font-size: 12px; text-decoration: none; }
+
+
+@media (min-width: 768px) {
+  .loc-card--wide { display: grid; grid-template-columns: 1fr auto; column-gap: 30px; align-content: center; }
+  .loc-card--wide > :not(a) { grid-column: 1; }
+  .loc-card--wide p { margin: 0; }
+  .loc-card--wide > a { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; }
+}
+@media (max-width: 767.98px) {
+  .loc-stats dl { grid-template-columns: 1fr 1fr; row-gap: 22px; }
+  .loc-stats dl > div { grid-template-columns: 1fr; justify-items: center; text-align: center; border: 0; }
+  .loc-stats i { grid-row: auto; margin-bottom: 8px; }
+}
+
+/* Page colour behind the lower half of the stats card */
+.loc-stats { background: linear-gradient(transparent 62px, #f4f8fc 62px); }
+.our-locations-page .loc-markets { padding-top: 64px; }
+
+.loc-hero__center .loc-points li { transition: transform .25s, background-color .25s, border-color .25s, box-shadow .25s; }
+.loc-hero__center .loc-points li:hover { transform: translateY(-3px); border-color: #83d2ff; background: rgba(13,150,222,.55); box-shadow: 0 10px 22px rgba(0,0,0,.28); }
+@media (prefers-reduced-motion: reduce) { .loc-hero__center .loc-points li { transition: none; } .loc-hero__center .loc-points li:hover { transform: none; } }
+
+
+
+/* =========================================================
+   Country tabs + city cards (additive: keeps your OurLocations.css)
+   Import order matters: this file loads after OurLocations.css.
+   ========================================================= */
+
+/* Tabs */
+.our-locations-page .loc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 28px;
+  padding: 6px;
+  border: 1px solid #dbe6f1;
+  border-radius: 50px;
+  background: #fff;
+}
+.our-locations-page .loc-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border: 0;
+  border-radius: 40px;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.our-locations-page .loc-tab span {
+  min-width: 22px;
+  padding: 1px 8px;
+  border-radius: 12px;
+  background: #e8f6fd;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+.our-locations-page .loc-tab:hover { background: #eef6fc; }
+.our-locations-page .loc-tab[aria-selected="true"] {
+  background: linear-gradient(135deg, #0d96de, #0a7fc0);
+}
+.our-locations-page .loc-tab[aria-selected="true"] span { background: rgba(255,255,255,.24); }
+.our-locations-page .loc-tab:focus-visible { outline: 3px solid #38c8ff; outline-offset: 2px; }
+
+/* Panel */
+.our-locations-page .loc-panel { animation: locPanelIn .3s ease; }
+.our-locations-page .loc-panel__intro { max-width: 640px; margin: 0 auto 28px; text-align: center; font-size: 16px; }
+@keyframes locPanelIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* City cards: whole card is clickable via the button's stretched link */
+.our-locations-page .loc-card--city { position: relative; height: 100%; cursor: pointer; transition: border-color .25s, transform .25s; }
+.our-locations-page .loc-card--city:hover { transform: translateY(-4px); border-color: #0d96de; }
+.our-locations-page .loc-card__go::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+.our-locations-page .loc-card__go i { margin-left: 8px; transition: transform .2s; }
+.our-locations-page .loc-card--city:hover .loc-card__go i { transform: translateX(4px); }
+.our-locations-page .loc-card--city .loc-card__links a { position: relative; z-index: 2; }
+.our-locations-page .loc-card--city .loc-btn { position: static; }
+
+/* Area chips */
+.our-locations-page .loc-areas { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; padding: 0; list-style: none; }
+.our-locations-page .loc-areas li { margin: 0; padding: 3px 11px; border-radius: 20px; background: #eef6fc; font-size: 12px; font-weight: 500; line-height: 1.5; }
+
+/* Overview link */
+.our-locations-page .loc-overview { margin: 30px 0 0; text-align: center; }
+.our-locations-page .loc-overview a { font-weight: 600; text-decoration: none; }
+.our-locations-page .loc-overview a:hover { text-decoration: underline; }
+.our-locations-page .loc-overview i { margin-left: 8px; }
+
+/* Text colours (global CSS may force black text) */
+.our-locations-page .loc-tab { color: #142a50 !important; }
+.our-locations-page .loc-tab span { color: #087ab8 !important; }
+.our-locations-page .loc-tab[aria-selected="true"],
+.our-locations-page .loc-tab[aria-selected="true"] span { color: #fff !important; }
+.our-locations-page .loc-panel__intro { color: #4f5d72 !important; }
+.our-locations-page .loc-areas li { color: #087ab8 !important; }
+.our-locations-page .loc-overview a { color: #0d96de !important; }
+
+@media (max-width: 575px) {
+  .our-locations-page .loc-tabs { border-radius: 22px; }
+  .our-locations-page .loc-tab { padding: 10px 16px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .our-locations-page .loc-panel { animation: none; }
+  .our-locations-page .loc-card--city,
+  .our-locations-page .loc-card__go i { transition: none; }
+}

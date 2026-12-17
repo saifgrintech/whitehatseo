@@ -95,6 +95,19 @@ import LinkBuildingSingle from './Pages/ServiceSinglePages/LinkBuildingSingle';
 
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import OurLocations from './Pages/OurLocations/OurLocations';
+import AustraliaLocations from './Pages/OurLocations/AustraliaLocations';
+import NycSeo from './Pages/OurLocations/NycSeo';
+import SeattleSeo from './Pages/OurLocations/SeattleSeo';
+import LasVegasSeo from './Pages/OurLocations/LasVegasSeo';
+import MiamiSeo from './Pages/OurLocations/MiamiSeo';
+import DallasSeo from './Pages/OurLocations/DallasSeo';
+import ChicagoSeo from './Pages/OurLocations/ChicagoSeo';
+import SydneySeo from './Pages/OurLocations/SydneySeo';
+import MelbourneSeo from './Pages/OurLocations/MelbourneSeo';
+import BrisbaneSeo from './Pages/OurLocations/BrisbaneSeo';
+import PerthSeo from './Pages/OurLocations/PerthSeo';
+import AdelaideSeo from './Pages/OurLocations/AdelaideSeo';
 
 function App() {
 
@@ -127,6 +140,22 @@ function App() {
     {/* <Route path="/cancel" element={<StripeFailed />} /> */}
     <Route path="/thank-you" element={<ThankYou />} />
     <Route path="/packages" element={<OurPlans />} />
+    <Route path="/our-locations" element={<OurLocations />} />
+    <Route path="/our-locations/australia" element={<AustraliaLocations />} />
+
+    <Route path="/our-locations/new-york" element={<NycSeo />} />
+    <Route path="/our-locations/seattle" element={<SeattleSeo />} />
+    <Route path="/our-locations/las-vegas" element={<LasVegasSeo />} />
+    <Route path="/our-locations/miami" element={<MiamiSeo />} />
+    <Route path="/our-locations/dallas" element={<DallasSeo />} />
+    <Route path="/our-locations/chicago" element={<ChicagoSeo />} />
+
+    <Route path="/our-locations/sydney" element={<SydneySeo />} />
+    <Route path="/our-locations/melbourne" element={<MelbourneSeo />} />
+    <Route path="/our-locations/brisbane" element={<BrisbaneSeo />} />
+    <Route path="/our-locations/perth" element={<PerthSeo />} />
+    <Route path="/our-locations/adelaide" element={<AdelaideSeo />} />
+
     <Route path="*" element={<PageNotFound />} />
 
 

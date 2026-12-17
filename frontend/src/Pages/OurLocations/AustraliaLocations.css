@@ -1,0 +1,5 @@
+.our-locations-page .loc-hero.loc-hero--au {
+  background:
+    radial-gradient(ellipse at center, rgba(5,30,66,.82), rgba(7,55,102,.6) 55%, rgba(7,55,102,.3)),
+    #071d3c url("https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=2000&q=80") center / cover;
+}

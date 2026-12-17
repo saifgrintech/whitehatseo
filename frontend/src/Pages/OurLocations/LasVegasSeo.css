@@ -1,0 +1,22 @@
+/* Las Vegas page extras. This page also imports NycSeo.css for all shared styles. */
+
+/* Hero background: Las Vegas skyline with the Sphere */
+.nyc-page .nyc-hero.vegas-hero {
+  background:
+    radial-gradient(ellipse, rgba(5,30,66,.85), rgba(7,55,102,.45)),
+    #071d3c url("https://images.unsplash.com/photo-1785770447964-b4d0668d85b6?auto=format&fit=crop&w=2000&q=80") center/cover;
+}
+
+/* Side image wrapper (blue panel shows if the photo can't load) */
+.vegas-image-wrap {
+  height: 460px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #0b4f7e, #071d3c);
+  box-shadow: 0 4px 12px rgba(7,29,60,.12);
+}
+.vegas-image-wrap .nyc-image { display: block; box-shadow: none; }
+
+@media (max-width: 767px) {
+  .vegas-image-wrap { height: 300px; }
+}
