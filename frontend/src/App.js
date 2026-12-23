@@ -108,6 +108,12 @@ import MelbourneSeo from './Pages/OurLocations/MelbourneSeo';
 import BrisbaneSeo from './Pages/OurLocations/BrisbaneSeo';
 import PerthSeo from './Pages/OurLocations/PerthSeo';
 import AdelaideSeo from './Pages/OurLocations/AdelaideSeo';
+import ParisSeo from './Pages/OurLocations/ParisSeo';
+import LyonSeo from './Pages/OurLocations/LyonSeo';
+import MarseilleSeo from './Pages/OurLocations/MarseilleSeo';
+import ToulouseSeo from './Pages/OurLocations/ToulouseSeo';
+import NiceSeo from './Pages/OurLocations/NiceSeo';
+import BordeauxSeo from './Pages/OurLocations/BordeauxSeo';
 
 function App() {
 
@@ -155,6 +161,13 @@ function App() {
     <Route path="/our-locations/brisbane" element={<BrisbaneSeo />} />
     <Route path="/our-locations/perth" element={<PerthSeo />} />
     <Route path="/our-locations/adelaide" element={<AdelaideSeo />} />
+
+    <Route path="/our-locations/paris" element={<ParisSeo />} />
+    <Route path="/our-locations/lyon" element={<LyonSeo />} />
+    <Route path="/our-locations/marseille" element={<MarseilleSeo />} />
+    <Route path="/our-locations/toulouse" element={<ToulouseSeo />} />
+    <Route path="/our-locations/nice" element={<NiceSeo />} />
+    <Route path="/our-locations/bordeaux" element={<BordeauxSeo />} />
 
     <Route path="*" element={<PageNotFound />} />
 

@@ -1,0 +1,26 @@
+/* Hero background: Eiffel Tower and Paris skyline */
+.nyc-page .nyc-hero.paris-hero {
+  background:
+    radial-gradient(ellipse, rgba(5,30,66,.85), rgba(7,55,102,.45)),
+    #071d3c var(--hero-img) center/cover;
+}
+
+/* Side image wrapper (blue panel shows if the photo can't load) */
+.paris-image-wrap {
+  height: 460px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #0b4f7e, #071d3c);
+  box-shadow: 0 4px 12px rgba(7,29,60,.12);
+}
+.paris-image-wrap .nyc-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: none;
+}
+
+@media (max-width: 767px) {
+  .paris-image-wrap { height: 300px; }
+}

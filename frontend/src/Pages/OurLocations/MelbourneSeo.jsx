@@ -159,13 +159,15 @@ const faqs = [
 ];
 
 const badges = [
-  ["fa-google", "Google Reviews"],
-  ["fa-square-upwork", "Upwork"],
-  ["fa-linkedin", "LinkedIn"],
+  ["fa-google", "Google Reviews", "https://share.google/3PSrAvfwbgBZ4uZE6"],
+  ["fa-square-upwork", "Upwork", "https://www.upwork.com/freelancers/anjnakumari"],
+  ["fa-linkedin", "LinkedIn", "https://www.linkedin.com/company/www.whitehatseo.in/"],
 ];
 
 const img = (id, w = 700) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+
+const HERO_IMG = "/images/locations/melbourne-seo-banner.webp";
 
 const MelbourneSeo = () => (
   <>
@@ -177,7 +179,7 @@ const MelbourneSeo = () => (
     <div className="nyc-page">
       <Navbar />
       <main>
-        <section className="nyc-hero nyc-dark melbourne-hero">
+        <section className="nyc-hero nyc-dark melbourne-hero" style={{ "--hero-img": `url(${HERO_IMG})` }}>
           <div className="container">
             <h1>Melbourne SEO that gets you chosen nearby</h1>
             <p>
@@ -190,8 +192,18 @@ const MelbourneSeo = () => (
               ))}
             </ul>
             <div className="nyc-badges">
-              {badges.map(([i, n]) => (
-                <div key={n}><i className={`fa-brands ${i}`} />{n}</div>
+              {badges.map(([i, n, url]) => (
+                <div key={n} style={{ position: "relative" }}>
+                  <i className={`fa-brands ${i}`} />
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="stretched-link text-reset text-decoration-none"
+                  >
+                    {n}
+                  </a>
+                </div>
               ))}
             </div>
             <a {...ext} className="nyc-btn">Get your free site audit</a>
@@ -233,7 +245,7 @@ const MelbourneSeo = () => (
               <div className="melbourne-image-wrap">
                 <img
                   className="nyc-image"
-                  src={img("1642761503045-dbd8b49758df", 900)}
+                  src="/images/locations/melbourne-inner-img.webp"
                   alt="Tall buildings in central Melbourne"
                   loading="lazy"
                   onError={(e) => { e.currentTarget.style.display = "none"; }}

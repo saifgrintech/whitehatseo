@@ -315,13 +315,15 @@ const faqs = [
 ];
 
 const badges = [
-  ["fa-google", "Google Reviews"],
-  ["fa-square-upwork", "Upwork"],
-  ["fa-linkedin", "LinkedIn"],
+  ["fa-google", "Google Reviews", "https://share.google/3PSrAvfwbgBZ4uZE6"],
+  ["fa-square-upwork", "Upwork", "https://www.upwork.com/freelancers/anjnakumari"],
+  ["fa-linkedin", "LinkedIn", "https://www.linkedin.com/company/www.whitehatseo.in/"],
 ];
 
 const img = (id, w = 700) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+
+const HERO_IMG = "/images/locations/miami-seo-banner.webp";
 
 const MiamiSeo = () => (
   <>
@@ -336,7 +338,7 @@ const MiamiSeo = () => (
     <div className="nyc-page">
       <Navbar />
       <main>
-        <section className="nyc-hero nyc-dark miami-hero">
+        <section className="nyc-hero nyc-dark miami-hero" style={{ "--hero-img": `url(${HERO_IMG})` }}>
           <div className="container">
             <h1>Miami SEO that gets you chosen nearby</h1>
             <p>
@@ -356,10 +358,17 @@ const MiamiSeo = () => (
               ))}
             </ul>
             <div className="nyc-badges">
-              {badges.map(([i, n]) => (
-                <div key={n}>
+              {badges.map(([i, n, url]) => (
+                <div key={n} style={{ position: "relative" }}>
                   <i className={`fa-brands ${i}`} />
-                  {n}
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="stretched-link text-reset text-decoration-none"
+                  >
+                    {n}
+                  </a>
                 </div>
               ))}
             </div>
@@ -419,7 +428,7 @@ const MiamiSeo = () => (
               <div className="miami-image-wrap">
                 <img
                   className="nyc-image"
-                  src={img("1595111571848-fdf33cfb6cff", 900)}
+                  src="/images/locations/miami-inner-img.webp"
                   alt="Miami high-rise skyline under a blue sky"
                   loading="lazy"
                   onError={(e) => {

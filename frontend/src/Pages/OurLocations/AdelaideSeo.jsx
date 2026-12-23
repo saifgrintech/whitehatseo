@@ -147,9 +147,16 @@ const faqs = [
   ["What do you need to start?", "Your website, your service areas, your goals and access to your Google tools."],
 ];
 
-const badges = [["fa-google", "Google Reviews"], ["fa-square-upwork", "Upwork"], ["fa-linkedin", "LinkedIn"]];
+// const badges = [["fa-google", "Google Reviews"], ["fa-square-upwork", "Upwork"], ["fa-linkedin", "LinkedIn"]];
+const badges = [
+  ["fa-google", "Google Reviews", "https://share.google/3PSrAvfwbgBZ4uZE6"],
+  ["fa-square-upwork", "Upwork", "https://www.upwork.com/freelancers/anjnakumari"],
+  ["fa-linkedin", "LinkedIn", "https://www.linkedin.com/company/www.whitehatseo.in/"],
+];
 
 const img = (id, w = 700) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+
+const HERO_IMG = "/images/locations/adelaide-seo-banner.webp";
 
 const AdelaideSeo = () => (
   <>
@@ -161,7 +168,7 @@ const AdelaideSeo = () => (
     <div className="nyc-page">
       <Navbar />
       <main>
-        <section className="nyc-hero nyc-dark adelaide-hero">
+        <section className="nyc-hero nyc-dark adelaide-hero" style={{ "--hero-img": `url(${HERO_IMG})` }}>
           <div className="container">
             <h1>Adelaide SEO that turns local searches into enquiries</h1>
             <p>From North Terrace to Glenelg, appear on Google, Maps and AI answers when customers are looking for what you offer.</p>
@@ -170,8 +177,23 @@ const AdelaideSeo = () => (
                 <li key={x}><i className="fa-solid fa-check" />{x}</li>
               ))}
             </ul>
-            <div className="nyc-badges">
+            {/* <div className="nyc-badges">
               {badges.map(([i, n]) => <div key={n}><i className={`fa-brands ${i}`} />{n}</div>)}
+            </div> */}
+            <div className="nyc-badges">
+              {badges.map(([i, n, url]) => (
+                <div key={n} style={{ position: "relative" }}>
+                  <i className={`fa-brands ${i}`} />
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="stretched-link text-reset text-decoration-none"
+                  >
+                    {n}
+                  </a>
+                </div>
+              ))}
             </div>
             <a {...ext} className="nyc-btn">Get your free site audit</a>
             <div className="nyc-stats">
@@ -200,7 +222,7 @@ const AdelaideSeo = () => (
           <div className="row g-5 align-items-center">
             <div className="col-lg-5">
               <div className="adelaide-image-wrap">
-                <img className="nyc-image" src="https://unsplash.com/photos/zYjQkna4xrE/download?force=true&w=900"
+                <img className="nyc-image" src="/images/locations/adelaide-inner-img.webp"
                   alt="Adelaide city" loading="lazy"
                   onError={(e) => { e.currentTarget.style.display = "none"; }} />
               </div>

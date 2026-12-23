@@ -132,6 +132,30 @@ body, html {
   transition: 0.5s;
 }
 
+
+
+.btn-pulse {
+  animation:2.6s ease-out infinite;
+  background-color: #139909!important;
+  padding: 12px 12px !important;
+}
+
+.navbar .btn-purple2:hover {
+  background-color: #fff!important;
+  color: #139909!important;
+}
+
+
+/* @keyframes btn-pulse {
+  0% {
+    box-shadow:0 0 #1cafff80
+  }
+  70%,
+  to {
+    box-shadow:0 0 0 16px #0574af00
+  }
+} */
+
 .navbar .fa-solid {
   width: 36px;
   box-sizing: border-box;
@@ -1576,7 +1600,7 @@ body, html {
   }
 
   @media only screen and (min-width:992px) and (max-width:1199px){
-    .navbar .btn-purple1, .navbar .btn-purple2{padding: 10px 20px!important; font-size: 13px!important; border:0!important;}
+    .navbar .btn-purple1, .navbar .btn-purple2{padding: 10px 12px!important; font-size: 13px!important; border:0!important;}
     .main-banner h1{font-size: 35px!important; font-weight: 600!important;}
     .main-banner .banner-img{margin-left: -50px!important;}
     .blogs p, .blogs .content p{font-size: 14px;}

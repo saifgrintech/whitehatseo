@@ -440,9 +440,9 @@ const faqs = [
 
 // Keep only the badges where you have a real profile.
 const badges = [
-  ["fa-google", "Google Reviews"],
-  ["fa-square-upwork", "Upwork"],
-  ["fa-linkedin", "LinkedIn"],
+  ["fa-google", "Google Reviews", "https://share.google/3PSrAvfwbgBZ4uZE6"],
+  ["fa-square-upwork", "Upwork", "https://www.upwork.com/freelancers/anjnakumari"],
+  ["fa-linkedin", "LinkedIn", "https://www.linkedin.com/company/www.whitehatseo.in/"],
 ];
 const photos = [
   "1522071820081-009f0129c71c",
@@ -454,6 +454,8 @@ const photos = [
 ];
 const img = (id) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=700&q=80`;
+
+const HERO_IMG = "/images/locations/seattle-seo-banner.webp";
 
 const SeattleSeo = () => (
   <>
@@ -471,7 +473,7 @@ const SeattleSeo = () => (
     <div className="nyc-page">
       <Navbar />
       <main>
-        <section className="nyc-hero nyc-dark seattle-hero">
+        <section className="nyc-hero nyc-dark seattle-hero" style={{ "--hero-img": `url(${HERO_IMG})` }}>
           <div className="container">
             <h1>Seattle SEO that gets you chosen nearby</h1>
             <p>
@@ -491,10 +493,17 @@ const SeattleSeo = () => (
               ))}
             </ul>
             <div className="nyc-badges">
-              {badges.map(([i, n]) => (
-                <div key={n}>
+              {badges.map(([i, n, url]) => (
+                <div key={n} style={{ position: "relative" }}>
                   <i className={`fa-brands ${i}`} />
-                  {n}
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="stretched-link text-reset text-decoration-none"
+                  >
+                    {n}
+                  </a>
                 </div>
               ))}
             </div>
@@ -557,7 +566,7 @@ const SeattleSeo = () => (
               <div className="seattle-image-wrap">
                 <img
                   className="nyc-image"
-                  src="https://images.unsplash.com/photo-1764543603774-155a02d52ae7?auto=format&fit=crop&w=900&q=80"
+                  src="/images/locations/seattle-inner-img.webp"
                   alt="Seattle skyline and the Space Needle"
                   loading="lazy"
                   onError={(e) => {

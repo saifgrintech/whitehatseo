@@ -3,7 +3,7 @@
 .nyc-page .nyc-hero.sydney-hero {
   background:
     radial-gradient(ellipse, rgba(5,30,66,.85), rgba(7,55,102,.45)),
-    #071d3c url("https://images.unsplash.com/photo-1523428096881-5bd79d043006?auto=format&fit=crop&w=2000&q=80") center/cover;
+    #071d3c var(--hero-img) center/cover;
 }
 
 /* Side image wrapper (blue panel shows if the photo can't load) */

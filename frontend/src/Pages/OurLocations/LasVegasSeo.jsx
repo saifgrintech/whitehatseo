@@ -160,13 +160,15 @@ const faqs = [
 ];
 
 const badges = [
-  ["fa-google", "Google Reviews"],
-  ["fa-square-upwork", "Upwork"],
-  ["fa-linkedin", "LinkedIn"],
+  ["fa-google", "Google Reviews", "https://share.google/3PSrAvfwbgBZ4uZE6"],
+  ["fa-square-upwork", "Upwork", "https://www.upwork.com/freelancers/anjnakumari"],
+  ["fa-linkedin", "LinkedIn", "https://www.linkedin.com/company/www.whitehatseo.in/"],
 ];
 
 const img = (id, w = 700) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+
+const HERO_IMG = "/images/locations/las-vegas-seo-banner.webp";
 
 const LasVegasSeo = () => (
   <>
@@ -178,7 +180,7 @@ const LasVegasSeo = () => (
     <div className="nyc-page">
       <Navbar />
       <main>
-        <section className="nyc-hero nyc-dark vegas-hero">
+        <section className="nyc-hero nyc-dark vegas-hero" style={{ "--hero-img": `url(${HERO_IMG})` }}>
           <div className="container">
             <h1>Las Vegas SEO that gets you chosen nearby</h1>
             <p>
@@ -191,8 +193,18 @@ const LasVegasSeo = () => (
               ))}
             </ul>
             <div className="nyc-badges">
-              {badges.map(([i, n]) => (
-                <div key={n}><i className={`fa-brands ${i}`} />{n}</div>
+              {badges.map(([i, n, url]) => (
+                <div key={n} style={{ position: "relative" }}>
+                  <i className={`fa-brands ${i}`} />
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="stretched-link text-reset text-decoration-none"
+                  >
+                    {n}
+                  </a>
+                </div>
               ))}
             </div>
             <a {...ext} className="nyc-btn">Get your free site audit</a>
@@ -234,7 +246,7 @@ const LasVegasSeo = () => (
               <div className="vegas-image-wrap">
                 <img
                   className="nyc-image"
-                  src={img("1771775528773-f0ee35f9373f", 900)}
+                  src="/images/locations/las-vegas-inner-img.webp"
                   alt="Las Vegas skyline with a Ferris wheel"
                   loading="lazy"
                   onError={(e) => { e.currentTarget.style.display = "none"; }}

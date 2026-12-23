@@ -272,9 +272,25 @@ const Navbar = () => {
                   Contact
                 </NavLink>
               </li>
+
+              <li className="nav-item d-block d-lg-none">
+                <NavLink target="_blank"
+                  to="https://checksiterank.com/"
+                  className={({ isActive }) =>
+                    isActive ? "nav-link active" : "nav-link"
+                  }
+                >
+                  Get Free Audit
+                </NavLink>
+              </li>
             </ul>
           </div>
           <div className="other-option d-none d-lg-block">
+            <Link to="https://checksiterank.com/" target="_blank">
+              <button className="btn-purple2 btn-hover btn-pulse" type="">
+                Get Free Audit
+              </button>
+            </Link>
             <Link to="/contact">
               <button className="btn-purple1 btn-hover" type="">
                 Free Consultation

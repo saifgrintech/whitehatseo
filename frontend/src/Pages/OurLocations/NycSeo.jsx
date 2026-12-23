@@ -287,9 +287,9 @@ const faqs = [
 
 // Keep only the badges where you have a real profile.
 const badges = [
-  ["fa-google", "Google Reviews"],
-  ["fa-square-upwork", "Upwork"],
-  ["fa-linkedin", "LinkedIn"],
+  ["fa-google", "Google Reviews", "https://share.google/3PSrAvfwbgBZ4uZE6"],
+  ["fa-square-upwork", "Upwork", "https://www.upwork.com/freelancers/anjnakumari"],
+  ["fa-linkedin", "LinkedIn", "https://www.linkedin.com/company/www.whitehatseo.in/"],
 ];
 const photos = [
   "1606811841689-23dfddce3e95",
@@ -338,10 +338,17 @@ const NycSeo = () => (
               ))}
             </ul>
             <div className="nyc-badges">
-              {badges.map(([i, n]) => (
-                <div key={n}>
+              {badges.map(([i, n, url]) => (
+                <div key={n} style={{ position: "relative" }}>
                   <i className={`fa-brands ${i}`} />
-                  {n}
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="stretched-link text-reset text-decoration-none"
+                  >
+                    {n}
+                  </a>
                 </div>
               ))}
             </div>

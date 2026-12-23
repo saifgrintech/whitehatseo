@@ -365,14 +365,14 @@ const OurLocations = () => {
                     </div>
                   ))}
                 </div>
-                {region.overview && (
+                {/* {region.overview && (
                   <p className="loc-overview">
                     <Link to={region.overview.to}>
                       {region.overview.label}
                       <i className="fa-solid fa-arrow-right" aria-hidden="true" />
                     </Link>
                   </p>
-                )}
+                )} */}
               </div>
             </div>
           </section>

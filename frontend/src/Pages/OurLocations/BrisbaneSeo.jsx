@@ -147,9 +147,15 @@ const faqs = [
   ["What do you need to start?", "Your website, your service areas, your goals and access to your Google tools."],
 ];
 
-const badges = [["fa-google", "Google Reviews"], ["fa-square-upwork", "Upwork"], ["fa-linkedin", "LinkedIn"]];
+const badges = [
+  ["fa-google", "Google Reviews", "https://share.google/3PSrAvfwbgBZ4uZE6"],
+  ["fa-square-upwork", "Upwork", "https://www.upwork.com/freelancers/anjnakumari"],
+  ["fa-linkedin", "LinkedIn", "https://www.linkedin.com/company/www.whitehatseo.in/"],
+];
 
 const img = (id, w = 700) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+
+const HERO_IMG = "/images/locations/brisbane-seo-banner.webp";
 
 const BrisbaneSeo = () => (
   <>
@@ -161,7 +167,7 @@ const BrisbaneSeo = () => (
     <div className="nyc-page">
       <Navbar />
       <main>
-        <section className="nyc-hero nyc-dark brisbane-hero">
+        <section className="nyc-hero nyc-dark brisbane-hero" style={{ "--hero-img": `url(${HERO_IMG})` }}>
           <div className="container">
             <h1>Brisbane SEO that puts you in front of local buyers</h1>
             <p>From the CBD to the bayside, show up on Google, Maps and AI answers when customers are ready to act.</p>
@@ -171,7 +177,19 @@ const BrisbaneSeo = () => (
               ))}
             </ul>
             <div className="nyc-badges">
-              {badges.map(([i, n]) => <div key={n}><i className={`fa-brands ${i}`} />{n}</div>)}
+              {badges.map(([i, n, url]) => (
+                <div key={n} style={{ position: "relative" }}>
+                  <i className={`fa-brands ${i}`} />
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="stretched-link text-reset text-decoration-none"
+                  >
+                    {n}
+                  </a>
+                </div>
+              ))}
             </div>
             <a {...ext} className="nyc-btn">Get your free site audit</a>
             <div className="nyc-stats">
@@ -200,7 +218,7 @@ const BrisbaneSeo = () => (
           <div className="row g-5 align-items-center">
             <div className="col-lg-5">
               <div className="brisbane-image-wrap">
-                <img className="nyc-image" src="https://images.pexels.com/photos/372482/pexels-photo-372482.jpeg?auto=compress&w=900"
+                <img className="nyc-image" src="/images/locations/brisbane-inner-img.webp"
                   alt="Story Bridge over the Brisbane River with the city skyline" loading="lazy"
                   onError={(e) => { e.currentTarget.style.display = "none"; }} />
               </div>

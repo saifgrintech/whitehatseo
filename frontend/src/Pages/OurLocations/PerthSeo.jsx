@@ -147,9 +147,15 @@ const faqs = [
   ["What do you need to start?", "Your website, your service areas, your goals and access to your Google tools."],
 ];
 
-const badges = [["fa-google", "Google Reviews"], ["fa-square-upwork", "Upwork"], ["fa-linkedin", "LinkedIn"]];
+const badges = [
+  ["fa-google", "Google Reviews", "https://share.google/3PSrAvfwbgBZ4uZE6"],
+  ["fa-square-upwork", "Upwork", "https://www.upwork.com/freelancers/anjnakumari"],
+  ["fa-linkedin", "LinkedIn", "https://www.linkedin.com/company/www.whitehatseo.in/"],
+];
 
 const img = (id, w = 700) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+
+const HERO_IMG = "/images/locations/perth-seo-banner.webp";
 
 const PerthSeo = () => (
   <>
@@ -161,7 +167,7 @@ const PerthSeo = () => (
     <div className="nyc-page">
       <Navbar />
       <main>
-        <section className="nyc-hero nyc-dark perth-hero">
+        <section className="nyc-hero nyc-dark perth-hero" style={{ "--hero-img": `url(${HERO_IMG})` }}>
           <div className="container">
             <h1>Perth SEO that helps nearby customers choose you</h1>
             <p>From the city to the coast, be visible on Google, Maps and AI answers when people are ready to book or buy.</p>
@@ -171,7 +177,19 @@ const PerthSeo = () => (
               ))}
             </ul>
             <div className="nyc-badges">
-              {badges.map(([i, n]) => <div key={n}><i className={`fa-brands ${i}`} />{n}</div>)}
+              {badges.map(([i, n, url]) => (
+                <div key={n} style={{ position: "relative" }}>
+                  <i className={`fa-brands ${i}`} />
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="stretched-link text-reset text-decoration-none"
+                  >
+                    {n}
+                  </a>
+                </div>
+              ))}
             </div>
             <a {...ext} className="nyc-btn">Get your free site audit</a>
             <div className="nyc-stats">
@@ -200,7 +218,7 @@ const PerthSeo = () => (
           <div className="row g-5 align-items-center">
             <div className="col-lg-5">
               <div className="perth-image-wrap">
-                <img className="nyc-image" src="https://unsplash.com/photos/p95U1UU0p7k/download?force=true&w=900"
+                <img className="nyc-image" src="/images/locations/perth-inner-img.webp"
                   alt="Perth city and the Swan River" loading="lazy"
                   onError={(e) => { e.currentTarget.style.display = "none"; }} />
               </div>
