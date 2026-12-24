@@ -1,12 +1,69 @@
 .our-locations-page { color: #17243b; }
 
-.loc-hero {
+/* .loc-hero {
   padding: 165px 0 64px;
   color: #fff;
   background:
     radial-gradient(ellipse at center, rgba(5,30,66,.82), rgba(7,55,102,.6) 55%, rgba(7,55,102,.3)),
-    #071d3c url("https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=2000&q=80") center / cover;
+    #071d3c url("/public/images/locations/flag1.webp") center / cover;
+} */
+
+
+.loc-hero {
+    position: relative;
+    isolation: isolate;
+    padding: 165px 0 130px;
+    color: #fff;
+    background: #071d3c;
 }
+
+.loc-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image: url("/public/images/locations/flag1.webp");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    animation: locHeroZoom 30s ease-in-out infinite alternate;
+}
+
+.loc-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(3, 22, 48, .80) 0%,
+            rgba(3, 28, 58, .50) 40%,
+            rgba(3, 28, 58, .12) 85%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(3, 22, 48, .10),
+            transparent 50%,
+            rgba(3, 22, 48, .25)
+        );
+}
+
+@keyframes locHeroZoom {
+    from {
+        background-position: 48% center;
+    }
+    to {
+        background-position: 52% center;
+    }
+}
+
+
+
 .loc-hero h1 { max-width: 900px; margin-bottom: 20px; color: #fff; font-size: clamp(34px, 4.4vw, 54px); font-weight: 700; line-height: 1.14; }
 .loc-hero p { max-width: 610px; margin-bottom: 12px; color: rgba(255,255,255,.9); line-height: 1.75; }
 
@@ -15,7 +72,7 @@
 .loc-points i { display: grid; flex: 0 0 26px; height: 26px; place-items: center; border-radius: 50%; background: #fff; color: #071d3c; font-size: 13px; }
 
 .loc-actions { display: flex; flex-wrap: wrap; gap: 18px; }
-.loc-btn { display: inline-block; padding: 15px 30px; border: 1px solid #0d96de; border-radius: 40px; background: #0d96de; color: #fff; font-size: 15px; font-weight: 600; text-align: center; text-decoration: none; text-transform: uppercase;}
+.loc-btn { display: inline-block; padding: 12px 30px; border: 1px solid #0d96de; border-radius: 40px; background: #0d96de; color: #fff; font-size: 14px; font-weight: 600; text-align: center; text-decoration: none; text-transform: uppercase;}
 .loc-btn:hover { border-color: #087ab8; background: #087ab8; color: #fff; }
 .loc-btn--ghost { border-color: #fff; background: transparent; }
 .loc-btn--small { align-self: flex-start; margin-top: auto; padding: 9px 22px; font-size: 14px; }
@@ -195,4 +252,542 @@
   .our-locations-page .loc-panel { animation: none; }
   .our-locations-page .loc-card--city,
   .our-locations-page .loc-card__go i { transition: none; }
+}
+
+
+
+/* =========================================
+   TABLET DEVICES (768px - 1024px)
+========================================= */
+
+@media (min-width: 768px) and (max-width: 1024px) {
+
+    .our-locations-page .loc-hero {
+        padding: 145px 0 110px;
+    }
+
+    .loc-hero::before {
+        background-position: center;
+        animation: none;
+    }
+
+    .loc-hero::after {
+        background: radial-gradient(
+            ellipse at center,
+            rgba(3, 22, 48, .85),
+            rgba(3, 28, 58, .35)
+        );
+    }
+
+    .loc-hero__center h1 {
+        max-width: 760px;
+        font-size: clamp(34px, 4.5vw, 44px);
+        line-height: 1.2;
+        margin-bottom: 22px;
+    }
+
+    .loc-hero__center p {
+        max-width: 680px;
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+    /* Feature points */
+
+    .loc-hero__center .loc-points {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 720px;
+        gap: 10px;
+        margin: 24px auto 28px;
+    }
+
+    .loc-hero__center .loc-points li {
+        font-size: 13px;
+        padding: 10px 14px;
+        gap: 10px;
+        border-radius: 16px;
+    }
+
+    /* Statistics */
+
+    .loc-stats {
+        margin-top: -50px;
+        background: linear-gradient(
+            transparent 50px,
+            #f4f8fc 50px
+        );
+    }
+
+    .loc-stats dl {
+        padding: 22px 0;
+    }
+
+    .loc-stats dl > div {
+        column-gap: 10px;
+        padding: 0 10px;
+    }
+
+    .loc-stats i {
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
+    }
+
+    .loc-stats dt {
+        font-size: 26px;
+    }
+
+    .loc-stats dd {
+        font-size: 12px;
+    }
+
+    /* Country tabs */
+
+    .our-locations-page .loc-tab {
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+
+    .loc-card {
+        padding: 22px;
+    }
+
+    .loc-cta__box {
+        padding: 30px;
+        gap: 24px;
+    }
+}
+
+
+/* =========================================
+   MOBILE DEVICES (UP TO 767px)
+========================================= */
+
+@media (max-width: 767.98px) {
+
+    .our-locations-page .loc-hero {
+        padding: 125px 0 95px;
+    }
+
+    /* Keep more flags visible on mobile */
+
+    .loc-hero::before {
+        background-size: 100% auto;
+        background-position: center top;
+        background-repeat: no-repeat;
+        animation: none;
+    }
+
+    .loc-hero::after {
+        background:
+            linear-gradient(
+                180deg,
+                rgba(3, 22, 48, .20) 0%,
+                rgba(7, 29, 60, .60) 20%,
+                #071d3c 48%,
+                #071d3c 100%
+            );
+    }
+
+    /* Hero heading */
+
+    .loc-hero__center h1 {
+        max-width: 100%;
+        font-size: clamp(27px, 5.5vw, 36px);
+        line-height: 1.25;
+        margin-bottom: 18px;
+        letter-spacing: -.5px;
+        text-wrap: balance;
+    }
+
+    .loc-hero__center p {
+        max-width: 100%;
+        font-size: 14px;
+        line-height: 1.8;
+        margin-bottom: 15px;
+    }
+
+    /* Feature points */
+
+    .loc-hero__center .loc-points {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+        max-width: 440px;
+        gap: 10px;
+        margin: 24px auto;
+    }
+
+    .loc-hero__center .loc-points li {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 12px 14px;
+        gap: 10px;
+        font-size: 13px;
+        line-height: 1.5;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, .06);
+        border-color: rgba(255, 255, 255, .15);
+    }
+
+    .loc-points i {
+        flex: 0 0 24px;
+        height: 24px;
+        font-size: 12px;
+    }
+
+    /* Consultation button */
+
+    .loc-hero__center .loc-actions {
+        width: 100%;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .loc-hero .loc-btn {
+        width: 100%;
+        max-width: 340px;
+        padding: 15px 20px;
+        font-size: 13px;
+        box-sizing: border-box;
+    }
+
+    /* Statistics card */
+
+    .loc-stats {
+        margin-top: -45px;
+        background: linear-gradient(
+            transparent 45px,
+            #f4f8fc 45px
+        );
+    }
+
+    .loc-stats dl {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 18px 10px;
+        gap: 0;
+        border-radius: 16px;
+    }
+
+    .loc-stats dl > div {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        padding: 16px 8px;
+        gap: 5px;
+        border: 0;
+    }
+
+    .loc-stats dl > div:nth-child(odd) {
+        border-right: 1px solid #e3ebf4;
+    }
+
+    .loc-stats dl > div:nth-child(-n+2) {
+        border-bottom: 1px solid #e3ebf4;
+    }
+
+    .loc-stats i {
+        grid-row: auto;
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+        margin-bottom: 4px;
+    }
+
+    .loc-stats dt {
+        font-size: 26px;
+    }
+
+    .loc-stats dd {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    /* Markets section */
+
+    .our-locations-page .loc-markets {
+        padding: 45px 0;
+    }
+
+    .loc-heading {
+        margin-bottom: 26px;
+    }
+
+    .loc-heading h2 {
+        font-size: 28px;
+        line-height: 1.3;
+    }
+
+    .loc-heading p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    /* Country tabs */
+
+    .our-locations-page .loc-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        box-sizing: border-box;
+        padding: 6px;
+        gap: 6px;
+        border-radius: 16px;
+        margin-bottom: 24px;
+    }
+
+    .our-locations-page .loc-tab {
+        justify-content: center;
+        padding: 12px 8px;
+        gap: 6px;
+        font-size: 13px;
+        border-radius: 10px;
+    }
+
+    .our-locations-page .loc-panel__intro {
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 22px;
+    }
+
+    /* City cards */
+
+    .loc-card {
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    .loc-card__head h3 {
+        font-size: 19px;
+    }
+
+    .loc-card__head i {
+        flex: 0 0 38px;
+        height: 38px;
+    }
+
+    .loc-card p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .our-locations-page .loc-areas li {
+        font-size: 11px;
+        padding: 4px 10px;
+    }
+
+    /* Bottom CTA */
+
+    .loc-cta {
+        padding: 40px 0;
+    }
+
+    .loc-cta__box {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 30px 20px;
+        gap: 22px;
+    }
+
+    .loc-cta h2 {
+        font-size: 25px;
+        line-height: 1.3;
+    }
+
+    .loc-cta p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .loc-cta .loc-btn {
+        width: 100%;
+        max-width: 300px;
+        box-sizing: border-box;
+        padding: 13px 18px;
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================
+   SMALL MOBILE DEVICES (UP TO 375px)
+========================================= */
+
+@media (max-width: 375px) {
+
+    .our-locations-page .loc-hero {
+        padding-top: 110px;
+        padding-bottom: 85px;
+    }
+
+    .loc-hero__center h1 {
+        font-size: 25px;
+    }
+
+    .loc-hero__center p {
+        font-size: 13px;
+    }
+
+    .loc-hero__center .loc-points li {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .loc-stats dt {
+        font-size: 24px;
+    }
+
+    .loc-stats dd {
+        font-size: 11px;
+    }
+
+    .our-locations-page .loc-tab {
+        font-size: 12px;
+        padding: 10px 6px;
+    }
+}
+
+
+/* =========================================
+   TOUCH DEVICES
+========================================= */
+
+@media (hover: none) {
+
+    .loc-card:hover,
+    .our-locations-page .loc-card--city:hover,
+    .loc-hero__center .loc-points li:hover {
+        transform: none;
+    }
+
+    .loc-hero__center .loc-points li:hover {
+        background: rgba(255, 255, 255, .06);
+        box-shadow: none;
+    }
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .loc-hero::before,
+    .our-locations-page .loc-panel {
+        animation: none;
+    }
+
+    .loc-card,
+    .loc-card::before,
+    .loc-hero__center .loc-points li {
+        transition: none;
+    }
+}
+
+
+/* =========================================
+   LIGHT HERO BACKGROUND DESIGN
+========================================= */
+
+.our-locations-page .loc-hero {
+    background: #e8f4ff;
+    color: #071d3c;
+}
+
+.our-locations-page .loc-hero::before {
+    background-image: url("/public/images/locations/flag1.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Light overlay - keep flags and globe vibrant */
+
+.our-locations-page .loc-hero::after {
+    background: radial-gradient(
+        ellipse at 46% 42%,
+        rgba(255, 255, 255, .90) 0%,
+        rgba(255, 255, 255, .65) 30%,
+        rgba(255, 255, 255, .25) 55%,
+        rgba(255, 255, 255, 0) 80%
+    );
+}
+
+/* Hero heading */
+
+.our-locations-page .loc-hero h1 {
+    color: #071d3c !important;
+    text-shadow: none;
+}
+
+/* Hero description */
+
+.our-locations-page .loc-hero p {
+    color: #24364d !important;
+    text-shadow: none;
+    font-weight: 500;
+}
+
+/* Feature points */
+
+.our-locations-page .loc-hero__center .loc-points li {
+    color: #071d3c;
+    background: rgba(255, 255, 255, .65);
+    border: 1px solid rgba(13, 150, 222, .25);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 15px rgba(7, 29, 60, .05);
+}
+
+/* Check icons */
+
+.our-locations-page .loc-hero .loc-points i {
+    background: linear-gradient(135deg, #05bdf6, #087ac9);
+    color: #fff;
+}
+
+/* Feature points hover */
+
+.our-locations-page .loc-hero__center .loc-points li:hover {
+    background: rgba(255, 255, 255, .95);
+    border-color: #0d96de;
+    box-shadow: 0 8px 22px rgba(13, 150, 222, .15);
+}
+
+/* Consultation button */
+
+.our-locations-page .loc-hero .loc-btn {
+    background: linear-gradient(110deg, #05bdf6, #0065c9);
+    border: none;
+    color: #fff;
+    padding: 15px 32px;
+    box-shadow: 0 8px 25px rgba(0, 101, 201, .25);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.our-locations-page .loc-hero .loc-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0, 101, 201, .35);
+}
+
+
+@media (min-width: 768px) and (max-width: 1024px) {
+
+    .our-locations-page .loc-hero::before {
+        background-size: cover;
+        background-position: center;
+        animation: none;
+    }
+
+    .our-locations-page .loc-hero::after {
+        background: radial-gradient(
+            ellipse at center,
+            rgba(255, 255, 255, .92) 0%,
+            rgba(255, 255, 255, .75) 40%,
+            rgba(255, 255, 255, .20) 100%
+        );
+    }
 }
